@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — HygieGo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center font-semibold">HG</div>
+        <div class="font-semibold">HygieGo</div>
+      </a>
+      <a href="./support.html" class="px-3 py-2 rounded-xl hover:bg-slate-100">Support</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-2 gap-6 items-start">
+      <section class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm">
+        <h1 class="text-2xl font-semibold">เข้าสู่ระบบ</h1>
+        <p class="text-slate-600 mt-2">Prototype แบบ static (ไม่เน้นความปลอดภัย)</p>
+
+        <form id="loginForm" class="mt-6 space-y-4">
+          <div>
+            <label class="text-sm text-slate-600">อีเมล</label>
+            <input id="email" class="mt-1 w-full input" placeholder="customer@example.com" autocomplete="username" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">รหัสผ่าน</label>
+            <input id="password" type="password" class="mt-1 w-full input" placeholder="1234" autocomplete="current-password" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button class="px-5 py-3 rounded-2xl bg-slate-900 text-white hover:opacity-90" type="submit">
+              Login
+            </button>
+            <a class="px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50" href="./index.html">
+              กลับหน้าหลัก
+            </a>
+          </div>
+
+          <p id="err" class="text-sm text-red-600 hidden"></p>
+        </form>
+      </section>
+
+      <aside class="p-6 rounded-3xl bg-white border border-slate-200">
+        <h2 class="font-semibold">บัญชีตัวอย่าง</h2>
+        <div class="mt-3 space-y-3 text-sm">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-medium">Customer</div>
+            <div class="text-slate-600">email: <code>customer@example.com</code></div>
+            <div class="text-slate-600">password: <code>1234</code></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-medium">Admin</div>
+            <div class="text-slate-600">email: <code>admin@hygiego.com</code></div>
+            <div class="text-slate-600">password: <code>admin</code></div>
+          </div>
+          <p class="text-slate-500">
+            * ข้อมูลทั้งหมดเก็บใน LocalStorage เพื่อทำเดโม่/ส่งงานเท่านั้น
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    // ถ้าล็อกอินอยู่แล้วให้เด้งไปหน้าที่เหมาะสม
+    (function () {
+      const role = HygieGo.auth.getRole();
+      if (role === 'customer') location.href = './customer.html';
+      if (role === 'admin') location.href = './admin.html';
+    })();
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const err = document.getElementById('err');
+
+      const result = HygieGo.auth.login(email, password);
+      if (!result.ok) {
+        err.textContent = result.message;
+        err.classList.remove('hidden');
+        return;
+      }
+      if (result.role === 'customer') location.href = './customer.html';
+      if (result.role === 'admin') location.href = './admin.html';
+    });
+  </script>
+</body>
+</html>

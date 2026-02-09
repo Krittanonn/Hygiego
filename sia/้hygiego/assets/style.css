@@ -1,0 +1,37 @@
+/* เล็กน้อยเพื่อให้โค้ด clean และซ้ำซ้อนน้อย */
+.input{
+  @apply px-4 py-3 rounded-2xl bg-white border border-slate-200 outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-300;
+}
+.card{
+  @apply p-6 rounded-3xl bg-white border border-slate-200 shadow-sm;
+}
+.btn-primary{
+  @apply px-4 py-3 rounded-2xl bg-slate-900 text-white hover:opacity-90;
+}
+.badge{
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs bg-slate-100 text-slate-700;
+}
+.tab-btn{
+  @apply px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm;
+}
+.tab-btn.active{
+  @apply bg-slate-900 text-white border-slate-900;
+}
+.tab-link{
+  @apply px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm;
+}
+.step-dot{
+  @apply h-7 w-7 rounded-2xl bg-slate-900 text-white grid place-items-center text-xs font-semibold flex-none;
+}
+.msg{
+  @apply px-4 py-3 rounded-2xl text-sm border;
+}
+.msg-me{
+  @apply bg-slate-900 text-white border-slate-900 ml-auto;
+}
+.msg-other{
+  @apply bg-white border-slate-200;
+}
+.small-muted{
+  @apply text-xs text-slate-500;
+}

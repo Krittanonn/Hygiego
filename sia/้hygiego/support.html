@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Support — HygieGo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center font-semibold">HG</div>
+        <div class="font-semibold">HygieGo</div>
+      </a>
+      <div class="flex gap-2">
+        <a href="./login.html" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:opacity-90">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-semibold">Support</h1>
+    <p class="text-slate-600 mt-2">รวมคำถามที่พบบ่อย + ช่องทางติดต่อ (Mock)</p>
+
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+      <div class="card">
+        <div class="font-semibold">FAQ</div>
+        <div class="mt-4 space-y-3 text-sm text-slate-700">
+          <details class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-medium cursor-pointer">ต้องเตรียมอะไรบ้างก่อนตรวจ?</summary>
+            <div class="mt-2 text-slate-600">
+              แนะนำเตรียมรูปครัว, โซนล้าง, ที่เก็บวัตถุดิบ, ตู้เย็น, ภาชนะ, และเอกสาร/ใบอนุญาตที่มี
+            </div>
+          </details>
+
+          <details class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-medium cursor-pointer">จองคิวแล้วทำอย่างไรต่อ?</summary>
+            <div class="mt-2 text-slate-600">
+              ไปแท็บแชทเพื่อส่งรายละเอียดร้าน และติดตามผลที่แท็บความคืบหน้า
+            </div>
+          </details>
+
+          <details class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-medium cursor-pointer">ระบบนี้เก็บข้อมูลจริงไหม?</summary>
+            <div class="mt-2 text-slate-600">
+              ไม่ — นี่เป็น Prototype แบบ static เก็บข้อมูลใน LocalStorage เพื่อเดโม่/ส่งงานเท่านั้น
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="font-semibold">ติดต่อเรา</div>
+        <div class="mt-4 text-sm text-slate-700 space-y-2">
+          <div class="flex justify-between"><span>อีเมล</span><span class="font-medium">support@hygiego.com</span></div>
+          <div class="flex justify-between"><span>โทร</span><span class="font-medium">02-000-0000</span></div>
+          <div class="flex justify-between"><span>เวลาทำการ</span><span class="font-medium">จ.-ศ. 09:00–18:00</span></div>
+        </div>
+
+        <a href="./index.html" class="mt-6 inline-flex px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50">
+          กลับหน้าหลัก
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

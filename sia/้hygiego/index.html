@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HygieGo — ตรวจมาตรฐานความสะอาดร้านอาหาร</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center font-semibold">HG</div>
+        <div>
+          <div class="font-semibold leading-tight">HygieGo</div>
+          <div class="text-xs text-slate-500">Food Hygiene Certification Support</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2">
+        <a class="px-3 py-2 rounded-xl hover:bg-slate-100" href="./index.html#home">หน้าหลัก</a>
+        <a class="px-3 py-2 rounded-xl hover:bg-slate-100" href="./index.html#partners">Partner</a>
+        <a class="px-3 py-2 rounded-xl hover:bg-slate-100" href="./index.html#works">ผลงาน</a>
+        <a class="px-3 py-2 rounded-xl hover:bg-slate-100" href="./support.html">Support</a>
+        <a class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:opacity-90" href="./login.html">Login</a>
+      </nav>
+
+      <a class="md:hidden px-3 py-2 rounded-xl bg-slate-900 text-white" href="./login.html">Login</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="max-w-6xl mx-auto px-4 py-10">
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 text-white text-sm">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          ตรวจมาตรฐาน + ติดตามจนผ่าน (Prototype)
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-semibold leading-tight">
+          HygieGo — ช่วยร้านอาหาร “ผ่านมาตรฐานความสะอาดจากรัฐ”
+          แบบเป็นขั้นเป็นตอน และติดตามความคืบหน้าได้จริง
+        </h1>
+
+        <p class="text-slate-600 leading-relaxed">
+          ตั้งแต่ประเมินออนไลน์, ลงตรวจหน้างาน, ไปจนถึงประสานงานและปรับปรุงจนผ่านมาตรฐาน
+          มีระบบจองคิวอบรม/ตรวจสอบ และแชทกับแอดมินได้ในหน้าเดียว
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="./login.html" class="px-5 py-3 rounded-2xl bg-slate-900 text-white hover:opacity-90">
+            เริ่มใช้งาน (Login)
+          </a>
+          <a href="#partners" class="px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50">
+            ดู Partner
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-3">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <div class="text-sm text-slate-500">ความเร็ว</div>
+            <div class="font-semibold">มี Timeline</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <div class="text-sm text-slate-500">การสื่อสาร</div>
+            <div class="font-semibold">แชทกับแอดมิน</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <div class="text-sm text-slate-500">ความโปร่งใส</div>
+            <div class="font-semibold">ติดตามผลได้</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div class="font-semibold">ภาพรวมระบบ (Prototype)</div>
+          <span class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600">Static + LocalStorage</span>
+        </div>
+
+        <div class="mt-4 space-y-3 text-sm">
+          <div class="flex gap-3">
+            <span class="step-dot">1</span>
+            <div>
+              <div class="font-medium">Login</div>
+              <div class="text-slate-600">แยก Customer / Admin</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="step-dot">2</span>
+            <div>
+              <div class="font-medium">เลือกแพ็กเกจ & ชำระเงิน (Mock)</div>
+              <div class="text-slate-600">กดจ่าย → บันทึกสถานะในเครื่อง</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="step-dot">3</span>
+            <div>
+              <div class="font-medium">จองคิวอบรม/ตรวจ</div>
+              <div class="text-slate-600">เลือกวัน-เวลา + ประเภทบริการ</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="step-dot">4</span>
+            <div>
+              <div class="font-medium">แชท + ติดตามความคืบหน้า</div>
+              <div class="text-slate-600">มีวันคาดการณ์แล้วเสร็จแต่ละงาน</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <a class="p-4 rounded-2xl bg-slate-900 text-white hover:opacity-90" href="./login.html">
+            ไปหน้า Login
+          </a>
+          <a class="p-4 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50" href="./support.html">
+            ไปหน้า Support
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section id="partners" class="mt-12">
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-semibold">Partner</h2>
+          <p class="text-slate-600">ตัวอย่างพาร์ทเนอร์ (Mock)</p>
+        </div>
+        <a href="./login.html" class="text-sm px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50">
+          เข้าใช้งานเพื่อดูรายละเอียด
+        </a>
+      </div>
+
+      <div class="mt-5 grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="font-semibold">CleanLab</div>
+          <div class="text-sm text-slate-600">ชุดตรวจความสะอาด</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="font-semibold">KitchenPro</div>
+          <div class="text-sm text-slate-600">อุปกรณ์ครัวมาตรฐาน</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="font-semibold">SafeServe</div>
+          <div class="text-sm text-slate-600">อบรมสุขาภิบาล</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="font-semibold">AuditFlow</div>
+          <div class="text-sm text-slate-600">ระบบเอกสารตรวจสอบ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works" class="mt-12">
+      <h2 class="text-2xl font-semibold">ผลงานการทำงาน</h2>
+      <p class="text-slate-600">ตัวอย่างเคส (Mock) เพื่อโชว์หน้า Portfolio</p>
+
+      <div class="mt-5 grid md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-sm text-slate-500">Case #A102</div>
+          <div class="font-semibold mt-1">ร้านอาหารตามสั่ง</div>
+          <div class="text-sm text-slate-600 mt-2">ปรับโซนล้าง + checklist SOP</div>
+          <div class="mt-3 text-xs inline-flex px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">ผ่านมาตรฐาน</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-sm text-slate-500">Case #B233</div>
+          <div class="font-semibold mt-1">คาเฟ่</div>
+          <div class="text-sm text-slate-600 mt-2">จัดเก็บวัตถุดิบ + อุณหภูมิ</div>
+          <div class="mt-3 text-xs inline-flex px-2 py-1 rounded-full bg-amber-50 text-amber-700">กำลังติดตาม</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-sm text-slate-500">Case #C019</div>
+          <div class="font-semibold mt-1">ร้านบุฟเฟต์</div>
+          <div class="text-sm text-slate-600 mt-2">สเตชันอาหาร + เอกสารประกอบ</div>
+          <div class="mt-3 text-xs inline-flex px-2 py-1 rounded-full bg-slate-100 text-slate-700">ประเมินออนไลน์</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-14 pb-10 text-sm text-slate-500">
+      © <span id="year"></span> HygieGo (Prototype)
+    </footer>
+  </main>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

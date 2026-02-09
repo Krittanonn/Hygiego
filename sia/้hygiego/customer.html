@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Customer — HygieGo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center font-semibold">HG</div>
+        <div>
+          <div class="font-semibold leading-tight">HygieGo</div>
+          <div class="text-xs text-slate-500">Customer Dashboard</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:block text-sm text-slate-600">
+          ร้าน: <span id="shopName" class="font-medium text-slate-900"></span>
+        </div>
+        <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 pb-24">
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button class="tab-btn" data-tab="pricing">Pricing</button>
+      <button class="tab-btn" data-tab="booking">จองคิว</button>
+      <button class="tab-btn" data-tab="chat">แชทกับแอดมิน</button>
+      <button class="tab-btn" data-tab="progress">ความคืบหน้า</button>
+      <button class="tab-btn" data-tab="works">ผลงาน</button>
+      <button class="tab-btn" data-tab="partners">Partner</button>
+      <a class="tab-link" href="./support.html">Support</a>
+    </div>
+
+    <!-- Pricing -->
+    <section class="tab-panel mt-5" id="tab-pricing">
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-semibold">Pricing</h1>
+          <p class="text-slate-600">เลือกแพ็กเกจ แล้วชำระเงิน (Mock)</p>
+        </div>
+        <div class="text-sm">
+          สถานะการชำระเงิน:
+          <span id="payStatus" class="badge"></span>
+        </div>
+      </div>
+
+      <div class="mt-5 grid md:grid-cols-3 gap-4">
+        <div class="card">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm text-slate-500">Plan 1</div>
+              <div class="text-lg font-semibold">ตรวจสอบผ่านออนไลน์</div>
+            </div>
+            <div class="text-sm font-semibold">฿2,900</div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 space-y-2 list-disc pl-5">
+            <li>ส่งรูป/วิดีโอ + เอกสารประกอบ</li>
+            <li>Checklist ออนไลน์</li>
+            <li>รับรายงานข้อเสนอแนะ</li>
+          </ul>
+          <button class="mt-5 w-full btn-primary" data-plan="online">
+            เลือกแพ็กเกจนี้
+          </button>
+        </div>
+
+        <div class="card ring-1 ring-slate-900/10">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm text-slate-500">Plan 2</div>
+              <div class="text-lg font-semibold">ลงตรวจสถานที่จริง</div>
+            </div>
+            <div class="text-sm font-semibold">฿6,900</div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 space-y-2 list-disc pl-5">
+            <li>ตรวจหน้างาน 1 ครั้ง</li>
+            <li>สรุปจุดเสี่ยง + แนวทางแก้</li>
+            <li>แผนปรับปรุงเบื้องต้น</li>
+          </ul>
+          <button class="mt-5 w-full btn-primary" data-plan="onsite">
+            เลือกแพ็กเกจนี้
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm text-slate-500">Plan 3</div>
+              <div class="text-lg font-semibold">ลงตรวจ + ติดตามจนผ่าน</div>
+            </div>
+            <div class="text-sm font-semibold">฿12,900</div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 space-y-2 list-disc pl-5">
+            <li>ลงตรวจหลายรอบตามความจำเป็น</li>
+            <li>ช่วยจัดเอกสาร + ประสานงาน</li>
+            <li>ติดตามจนได้มาตรฐานจากรัฐ</li>
+          </ul>
+          <button class="mt-5 w-full btn-primary" data-plan="full">
+            เลือกแพ็กเกจนี้
+          </button>
+        </div>
+      </div>
+
+      <!-- Payment mock -->
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <div class="card">
+          <div class="font-semibold">สรุปออเดอร์</div>
+          <div class="mt-3 text-sm text-slate-600 space-y-2">
+            <div class="flex justify-between"><span>แพ็กเกจที่เลือก</span><span id="selectedPlanLabel" class="font-medium text-slate-900">—</span></div>
+            <div class="flex justify-between"><span>ราคา</span><span id="selectedPlanPrice" class="font-medium text-slate-900">—</span></div>
+            <div class="flex justify-between"><span>สถานะ</span><span id="selectedPlanPay" class="font-medium text-slate-900">—</span></div>
+          </div>
+          <button id="payBtn" class="mt-5 w-full btn-primary">ชำระเงิน (Mock)</button>
+          <p class="mt-3 text-xs text-slate-500">* กดแล้วจะบันทึกสถานะ “จ่ายแล้ว” ใน LocalStorage</p>
+        </div>
+
+        <div class="card">
+          <div class="font-semibold">หมายเหตุ</div>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            หลังชำระเงิน แนะนำไปที่แท็บ “จองคิว” เพื่อเลือกวันอบรม/ตรวจความพร้อม
+            แล้วใช้แท็บ “แชท” เพื่อส่งรายละเอียดร้าน (ที่อยู่, รูปครัว, เอกสารที่มี)
+          </p>
+          <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+            Tip: ในแท็บ “ความคืบหน้า” จะมี <span class="font-medium text-slate-900">วันที่คาดการณ์แล้วเสร็จ</span> ของแต่ละงาน
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="tab-panel mt-5 hidden" id="tab-booking">
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-semibold">จองคิวอบรม/ตรวจสอบความพร้อม</h1>
+          <p class="text-slate-600">ระบบจองคิว (Mock) เก็บในเครื่อง</p>
+        </div>
+      </div>
+
+      <div class="mt-5 grid md:grid-cols-2 gap-4">
+        <div class="card">
+          <div class="font-semibold">สร้างการจอง</div>
+          <form id="bookingForm" class="mt-4 space-y-3">
+            <div>
+              <label class="text-sm text-slate-600">ประเภท</label>
+              <select id="bookingType" class="mt-1 w-full input">
+                <option value="training">อบรมสุขาภิบาล</option>
+                <option value="online-review">ตรวจเอกสาร/รูปแบบออนไลน์</option>
+                <option value="onsite-audit">ลงตรวจสถานที่จริง</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-sm text-slate-600">วันที่</label>
+                <input id="bookingDate" type="date" class="mt-1 w-full input" />
+              </div>
+              <div>
+                <label class="text-sm text-slate-600">เวลา</label>
+                <input id="bookingTime" type="time" class="mt-1 w-full input" />
+              </div>
+            </div>
+            <div>
+              <label class="text-sm text-slate-600">หมายเหตุ</label>
+              <input id="bookingNote" class="mt-1 w-full input" placeholder="เช่น ต้องการอบรม 2 คน, มีรูปครัวพร้อมแล้ว" />
+            </div>
+
+            <button class="w-full btn-primary" type="submit">บันทึกการจอง</button>
+            <p class="text-xs text-slate-500">* แอดมินจะเห็นรายการจองในหน้า Admin</p>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">รายการจองของฉัน</div>
+            <button id="clearBookings" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">
+              ล้างทั้งหมด
+            </button>
+          </div>
+
+          <div id="bookingList" class="mt-4 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section class="tab-panel mt-5 hidden" id="tab-chat">
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-semibold">แชทระหว่างลูกค้ากับแอดมิน</h1>
+          <p class="text-slate-600">ส่งข้อความถึงทีม HygieGo (Mock)</p>
+        </div>
+        <a href="./admin.html" class="text-sm px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50">
+          ไปหน้า Admin (สำหรับเดโม่)
+        </a>
+      </div>
+
+      <div class="mt-5 grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 card flex flex-col min-h-[520px]">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">ห้องแชท: <span id="chatRoomLabel"></span></div>
+            <button id="clearChat" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">
+              ล้างแชท
+            </button>
+          </div>
+
+          <div id="chatMessages" class="mt-4 flex-1 overflow-auto pr-2 space-y-2"></div>
+
+          <form id="chatForm" class="mt-4 flex gap-2">
+            <input id="chatInput" class="flex-1 input" placeholder="พิมพ์ข้อความ..." />
+            <button class="btn-primary px-5" type="submit">ส่ง</button>
+          </form>
+          <p class="mt-2 text-xs text-slate-500">* แอดมินตอบได้จากหน้า Admin</p>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="card flex flex-col min-h-[520px]">
+          <div class="font-semibold">Chatbot (FAQ)</div>
+          <p class="text-sm text-slate-600 mt-2">ตอบแบบ rule-based สำหรับเดโม่</p>
+
+          <div id="botMessages" class="mt-4 flex-1 overflow-auto pr-2 space-y-2"></div>
+
+          <form id="botForm" class="mt-4 flex gap-2">
+            <input id="botInput" class="flex-1 input" placeholder="ถามได้เลย เช่น 'ต้องเตรียมอะไรบ้าง?'" />
+            <button class="btn-primary px-5" type="submit">ถาม</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="tab-panel mt-5 hidden" id="tab-progress">
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-semibold">ตรวจสอบความคืบหน้า</h1>
+          <p class="text-slate-600">มีวันที่คาดการณ์แล้วเสร็จ (Estimated completion)</p>
+        </div>
+        <button id="resetProgress" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">
+          รีเซ็ตตัวอย่าง
+        </button>
+      </div>
+
+      <div class="mt-5 grid md:grid-cols-2 gap-4">
+        <div class="card">
+          <div class="font-semibold">Timeline งาน</div>
+          <div id="progressList" class="mt-4 space-y-3"></div>
+        </div>
+
+        <div class="card">
+          <div class="font-semibold">อัปเดตสถานะ (ลูกค้าอัปเดตได้เพื่อเดโม่)</div>
+          <p class="text-sm text-slate-600 mt-2">กด “เลื่อนขั้น” เพื่อจำลองความคืบหน้า</p>
+
+          <div class="mt-4 space-y-3" id="progressActions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section class="tab-panel mt-5 hidden" id="tab-works">
+      <h1 class="text-2xl font-semibold">โชว์ผลงานการทำงาน</h1>
+      <p class="text-slate-600">ตัวอย่าง Portfolio (Mock)</p>
+
+      <div id="worksList" class="mt-5 grid md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Partners -->
+    <section class="tab-panel mt-5 hidden" id="tab-partners">
+      <h1 class="text-2xl font-semibold">Partner</h1>
+      <p class="text-slate-600">รายชื่อพาร์ทเนอร์ (Mock)</p>
+
+      <div id="partnersList" class="mt-5 grid sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </section>
+  </main>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    HygieGo.guard.requireRole('customer', './login.html');
+
+    // Header info
+    const me = HygieGo.auth.getCurrentUser();
+    document.getElementById('shopName').textContent = me?.shopName || '—';
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      HygieGo.auth.logout();
+      location.href = './login.html';
+    });
+
+    // Tabs
+    HygieGo.ui.tabs.init({
+      buttonSelector: '.tab-btn',
+      linkSelector: '.tab-link',
+      panelPrefix: 'tab-',
+      defaultTab: 'pricing',
+    });
+
+    // Pricing/Payment
+    HygieGo.customer.initPricing();
+
+    // Booking
+    HygieGo.customer.initBooking();
+
+    // Chat
+    HygieGo.customer.initChat();
+
+    // Chatbot
+    HygieGo.customer.initChatbot();
+
+    // Progress
+    HygieGo.customer.initProgress();
+
+    // Works + Partners
+    HygieGo.customer.renderWorks();
+    HygieGo.customer.renderPartners();
+  </script>
+</body>
+</html>
